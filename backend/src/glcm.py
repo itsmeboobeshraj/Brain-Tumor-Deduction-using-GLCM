@@ -4,7 +4,6 @@ from skimage.feature import graycomatrix, graycoprops
 
 def extract_glcm_features(image, patch_size=32, levels=16):
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    # Quantize the image to reduce GLCM matrix size and speed up extraction.
     bin_size = 256 // levels
     gray = np.minimum(gray // bin_size, levels - 1).astype(np.uint8)
     h, w = gray.shape
